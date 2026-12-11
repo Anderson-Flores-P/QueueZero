@@ -21,7 +21,7 @@ export default function LoginPage() {
     setMessage("");
     const supabase = createClient();
     if (!supabase) {
-      setError("Falta configurar NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.");
+      setError("Falta configurar la URL y la clave pública de Supabase.");
       setBusy(false);
       return;
     }
