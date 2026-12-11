@@ -86,7 +86,6 @@ set search_path = ''
 as $$
 declare
   v_queue public.queues%rowtype;
-  v_now time;
   v_ticket public.tickets%rowtype;
   v_number integer;
 begin
@@ -104,12 +103,6 @@ begin
   end if;
   if v_queue.is_open is distinct from true then
     raise exception 'La fila está cerrada.' using errcode = '55000';
-  end if;
-
-  v_now := (now() at time zone 'America/El_Salvador')::time;
-  if (v_queue.opens_at <= v_queue.closes_at and v_now not between v_queue.opens_at and v_queue.closes_at)
-     or (v_queue.opens_at > v_queue.closes_at and v_now > v_queue.closes_at and v_now < v_queue.opens_at) then
-    raise exception 'La fila está fuera del horario de atención.' using errcode = '55000';
   end if;
 
   v_number := v_queue.last_ticket_seq + 1;
